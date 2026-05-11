@@ -1,0 +1,149 @@
+<div class="dashboard-layout">
+  <aside class="sidebar" [class.sidebar-hidden]="hideSidebar">
+    <div class="sidebar-logo">
+      <img src="assets/lost-found.png" alt="Logo" />
+      <div class="logo-text">
+        <h2>Lost&Found</h2>
+        <p>Management System</p>
+      </div>
+      <button class="hide-sidebar-btn" (click)="toggleSidebar()">☰</button>
+    </div>
+
+    <div class="profile-wrapper">
+      <div class="profile-sidebar-btn">
+        <div class="small-avatar">
+          <img
+            *ngIf="profileImage"
+            [src]="profileImage"
+            alt="Profile"
+            style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover"
+          />
+
+          <span *ngIf="!profileImage">{{ welcomeName.charAt(0) }}</span>
+        </div>
+
+        <div>
+          <h3>{{ welcomeName }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-menu">
+      <a routerLink="/dashboard" routerLinkActive="active-link">🏠 Dashboard</a>
+      <a routerLink="/found-items" routerLinkActive="active-link">📦 Report Items</a>
+      <a routerLink="/lost-items" routerLinkActive="active-link">📄 Claims</a>
+      <a routerLink="/settings" routerLinkActive="active-link">⚙️ Settings</a>
+    </nav>
+  </aside>
+
+  <button class="show-sidebar-btn" *ngIf="hideSidebar" (click)="toggleSidebar()">☰</button>
+
+  <main class="main-content" [class.main-expand]="hideSidebar">
+    <div class="claims-page">
+      <div class="claims-card">
+        <div class="claims-header">
+          <div class="header-icon">📦</div>
+          <div>
+            <h1>Claim Found Item</h1>
+            <p>Submit proof and details to claim your lost belongings.</p>
+          </div>
+        </div>
+
+        <form class="claims-form" (ngSubmit)="submitClaim()">
+          <div class="form-group">
+            <label>Item Name *</label>
+            <input
+              type="text"
+              name="itemName"
+              [(ngModel)]="claim.itemName"
+              placeholder="e.g. Wallet, iPhone, ID, Keys"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input
+              type="text"
+              name="ownerName"
+              [(ngModel)]="claim.ownerName"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Lost Location</label>
+            <input
+              type="text"
+              name="location"
+              [(ngModel)]="claim.location"
+              placeholder="Where did you lose the item?"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Date Lost</label>
+            <input type="date" name="date" [(ngModel)]="claim.date" />
+          </div>
+
+          <div class="form-group full-width">
+            <label>Description / Proof *</label>
+            <textarea
+              rows="6"
+              name="description"
+              [(ngModel)]="claim.description"
+              placeholder="Describe the item, color, brand, unique marks, wallpaper, or proof of ownership..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label>📷 Upload Proof</label>
+            <div class="upload-box">
+              <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+            </div>
+
+            <div *ngIf="claim.proofImage" style="margin-top: 15px">
+              <img
+                [src]="claim.proofImage"
+                alt="Proof Preview"
+                style="
+                  width: 150px;
+                  height: 150px;
+                  object-fit: cover;
+                  border-radius: 10px;
+                  border: 2px solid #ff9800;
+                "
+              />
+            </div>
+          </div>
+
+          <div class="claim-process full-width">
+            <div class="process-step">
+              <div class="step-number">1</div>
+              <span>Submit</span>
+            </div>
+            <div class="line"></div>
+            <div class="process-step">
+              <div class="step-number">2</div>
+              <span>Review</span>
+            </div>
+            <div class="line"></div>
+            <div class="process-step">
+              <div class="step-number">3</div>
+              <span>Verify</span>
+            </div>
+            <div class="line"></div>
+            <div class="process-step">
+              <div class="step-number">4</div>
+              <span>Approved</span>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">Submit Claim Request</button>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>

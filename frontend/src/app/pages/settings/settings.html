@@ -1,0 +1,178 @@
+<div class="dashboard-layout">
+  <aside class="sidebar" [class.sidebar-hidden]="hideSidebar">
+    <div class="sidebar-logo">
+      <img src="assets/lost-found.png" alt="Logo" />
+
+      <div class="logo-text">
+        <h2>Lost&Found</h2>
+        <p>Management System</p>
+      </div>
+
+      <button class="hide-sidebar-btn" (click)="toggleSidebar()">☰</button>
+    </div>
+
+    <div class="profile-wrapper">
+      <div
+        class="profile-sidebar-btn"
+        (click)="sidebarFileInput.click()"
+        title="Change Profile Picture"
+      >
+        <div class="small-avatar">
+          <img
+            *ngIf="profileImage"
+            [src]="profileImage"
+            alt="Profile"
+            class="sidebar-profile-image"
+          />
+          <span *ngIf="!profileImage">{{ welcomeName.charAt(0) }}</span>
+        </div>
+
+        <div>
+          <h3>{{ welcomeName }}</h3>
+        </div>
+
+        <input
+          type="file"
+          #sidebarFileInput
+          style="display: none"
+          accept="image/*"
+          (change)="onProfileImageSelected($event)"
+        />
+      </div>
+    </div>
+
+    <nav class="sidebar-menu">
+      <a routerLink="/dashboard" routerLinkActive="active-link">🏠 Dashboard</a>
+      <a routerLink="/found-items" routerLinkActive="active-link">📦 Report Items</a>
+      <a routerLink="/lost-items" routerLinkActive="active-link">📄 Claims</a>
+      <a routerLink="/settings" routerLinkActive="active-link">⚙️ Settings</a>
+    </nav>
+  </aside>
+
+  <button class="show-sidebar-btn" *ngIf="hideSidebar" (click)="toggleSidebar()">☰</button>
+
+  <main class="main-content" [class.main-expand]="hideSidebar">
+    <div class="settings-page">
+      <div class="settings-header">
+        <h1>⚙️ Settings</h1>
+        <p>Manage your account settings</p>
+      </div>
+
+      <div class="settings-container">
+        <div class="settings-card">
+          <div class="card-title">👤 Profile</div>
+
+          <div
+            class="profile-upload-section"
+            style="display: flex; justify-content: center; margin-bottom: 30px"
+          >
+            <div
+              class="settings-avatar-wrapper"
+              (click)="mainFileInput.click()"
+              title="Click to change profile picture"
+            >
+              <img
+                *ngIf="profileImage"
+                [src]="profileImage"
+                alt="Profile"
+                class="main-profile-image"
+              />
+              <div *ngIf="!profileImage" class="main-avatar-placeholder">
+                {{ welcomeName.charAt(0) }}
+              </div>
+
+              <div class="avatar-overlay">
+                <span>📷 Upload</span>
+              </div>
+            </div>
+
+            <input
+              type="file"
+              #mainFileInput
+              style="display: none"
+              accept="image/*"
+              (change)="onProfileImageSelected($event)"
+            />
+          </div>
+
+          <div class="setting-group">
+            <label>Edit Name</label>
+            <input type="text" [(ngModel)]="welcomeName" placeholder="Enter your name" />
+          </div>
+
+          <div class="setting-group">
+            <label>Edit Email</label>
+            <input type="email" [(ngModel)]="email" placeholder="Enter your email" />
+          </div>
+
+          <button class="save-btn" (click)="saveProfile()">Save Changes</button>
+        </div>
+
+        <div class="settings-card">
+          <div class="card-title">🔒 Change Password</div>
+
+          <div class="setting-group">
+            <label>Current Password</label>
+            <div class="password-input-wrapper">
+              <input
+                [type]="showCurrentPwd ? 'text' : 'password'"
+                [(ngModel)]="currentPassword"
+                placeholder="Current password"
+              />
+              <span class="eye-icon" (click)="showCurrentPwd = !showCurrentPwd">
+                {{ showCurrentPwd ? '🙈' : '👁️' }}
+              </span>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label>New Password</label>
+            <div class="password-input-wrapper">
+              <input
+                [type]="showNewPwd ? 'text' : 'password'"
+                [(ngModel)]="newPassword"
+                placeholder="New password"
+              />
+              <span class="eye-icon" (click)="showNewPwd = !showNewPwd">
+                {{ showNewPwd ? '🙈' : '👁️' }}
+              </span>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label>Confirm Password</label>
+            <div class="password-input-wrapper">
+              <input
+                [type]="showConfirmPwd ? 'text' : 'password'"
+                [(ngModel)]="confirmPassword"
+                placeholder="Confirm new password"
+              />
+              <span class="eye-icon" (click)="showConfirmPwd = !showConfirmPwd">
+                {{ showConfirmPwd ? '🙈' : '👁️' }}
+              </span>
+            </div>
+          </div>
+
+          <button class="save-btn" (click)="updatePassword()">Update Password</button>
+        </div>
+        <div class="settings-card">
+          <div class="card-title">🎨 Appearance</div>
+          <div class="appearance-buttons">
+            <button class="mode-btn" [class.active-mode]="darkMode" (click)="setDarkMode()">
+              🌙 Dark Mode
+            </button>
+            <button class="mode-btn" [class.active-mode]="!darkMode" (click)="setLightMode()">
+              ☀️ Light Mode
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-card logout-card">
+          <div class="card-title">🚪 Logout</div>
+          <p class="logout-text">Logout your account securely.</p>
+          <button class="logout-settings-btn" (click)="logout()">Logout Account</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

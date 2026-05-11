@@ -1,0 +1,125 @@
+<div class="dashboard-layout">
+  <aside class="sidebar" [class.sidebar-hidden]="hideSidebar">
+    <div class="sidebar-logo">
+      <img src="assets/lost-found.png" alt="Logo" />
+      <div class="logo-text">
+        <h2>Lost&Found</h2>
+        <p>Management System</p>
+      </div>
+      <button class="hide-sidebar-btn" (click)="toggleSidebar()">☰</button>
+    </div>
+
+    <div class="profile-wrapper">
+      <div class="profile-sidebar-btn">
+        <div class="small-avatar">
+          <img
+            *ngIf="profileImage"
+            [src]="profileImage"
+            alt="Profile"
+            style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover"
+          />
+
+          <span *ngIf="!profileImage">{{ welcomeName.charAt(0) }}</span>
+        </div>
+        <div>
+          <h3>{{ welcomeName }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-menu">
+      <a routerLink="/dashboard" routerLinkActive="active-link">🏠 Dashboard</a>
+      <a routerLink="/found-items" routerLinkActive="active-link">📦 Report Items</a>
+      <a routerLink="/lost-items" routerLinkActive="active-link">📄 Claims</a>
+      <a routerLink="/settings" routerLinkActive="active-link">⚙️ Settings</a>
+    </nav>
+  </aside>
+
+  <button class="show-sidebar-btn" *ngIf="hideSidebar" (click)="toggleSidebar()">☰</button>
+
+  <main class="main-content" [class.main-expand]="hideSidebar">
+    <div class="page">
+      <h1 class="title">Notifications</h1>
+
+      <div class="notif-container">
+        <div class="tabs">
+          <div class="tab" [class.active]="activeTab==='all'" (click)="setTab('all')">All</div>
+
+          <div class="tab" [class.active]="activeTab==='unread'" (click)="setTab('unread')">
+            Unread <span class="green-badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+          </div>
+
+          <div class="tab-actions" style="margin-left: auto; display: flex; gap: 10px">
+            <button
+              class="mark-btn"
+              *ngIf="unreadCount > 0"
+              (click)="markAllRead()"
+              style="
+                padding: 8px 15px;
+                border-radius: 6px;
+                cursor: pointer;
+                border: 1px solid #3498db;
+                color: #3498db;
+                background: transparent;
+                font-weight: 500;
+              "
+            >
+              Mark all as read
+            </button>
+
+            <button
+              class="clear-btn"
+              *ngIf="notifications.length > 0"
+              (click)="confirmClearAll()"
+              style="
+                background-color: #e74c3c;
+                color: white;
+                border: none;
+                padding: 8px 15px;
+                border-radius: 6px;
+                cursor: pointer;
+                font-weight: bold;
+                transition: 0.3s;
+              "
+            >
+              🗑️ Clear All
+            </button>
+          </div>
+        </div>
+
+        <div class="notif-list">
+          <div
+            class="empty-state"
+            *ngIf="filteredNotifications().length === 0"
+            style="text-align: center; padding: 80px 20px; color: #888"
+          >
+            <div style="font-size: 60px; margin-bottom: 15px">📭</div>
+            <h3 style="margin-bottom: 5px; color: #555">Hapsay na ang tanan!</h3>
+            <p>Walay bag-ong notipikasyon nga makit-an niining higayona.</p>
+          </div>
+
+          <div
+            class="notification-card"
+            *ngFor="let notif of filteredNotifications()"
+            [class.unread]="!notif.read"
+            style="transition: all 0.2s ease"
+          >
+            <div class="icon" [style.opacity]="notif.read ? '0.5' : '1'">🔔</div>
+
+            <div class="message-area">
+              <div class="notif-title" [style.color]="notif.read ? '#777' : '#333'">
+                {{ notif.message }}
+              </div>
+            </div>
+
+            <div class="status" [ngClass]="notif.status?.toLowerCase()">
+              {{ notif.status | titlecase }}
+            </div>
+
+            <div class="time" style="color: #999; font-size: 12px">{{ notif.time }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

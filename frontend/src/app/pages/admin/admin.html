@@ -1,0 +1,697 @@
+<!-- ── Email Toast ───────────────────────────────────────────── -->
+<div
+  *ngIf="toast"
+  [ngClass]="toast.type === 'success' ? 'toast toast-success' : 'toast toast-error'"
+>
+  <span>{{ toast.message }}</span>
+  <button
+    (click)="toast = null"
+    style="
+      background: none;
+      border: none;
+      color: inherit;
+      font-size: 18px;
+      cursor: pointer;
+      margin-left: 12px;
+      line-height: 1;
+    "
+  >
+    ×
+  </button>
+</div>
+
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="sidebar-logo">
+      <h2>⚙️ Admin Panel</h2>
+      <p>Lost & Found System</p>
+    </div>
+
+    <nav class="sidebar-menu">
+      <button [class.active]="activeTab === 'overview'" (click)="switchTab('overview')">
+        📊 System Overview
+      </button>
+      <button [class.active]="activeTab === 'reports'" (click)="switchTab('reports')">
+        📦 Manage Reports
+      </button>
+      <button [class.active]="activeTab === 'claims'" (click)="switchTab('claims')">
+        📄 Manage Claims
+      </button>
+      <button [class.active]="activeTab === 'users'" (click)="switchTab('users')">
+        👥 Manage Users
+      </button>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div class="topbar">
+      <div>
+        <h1 *ngIf="activeTab === 'overview'">System Overview</h1>
+        <h1 *ngIf="activeTab === 'reports'">Manage Reports</h1>
+        <h1 *ngIf="activeTab === 'claims'">Manage Claims</h1>
+        <h1 *ngIf="activeTab === 'users'">Manage Users</h1>
+        <p class="subtitle">Welcome back, {{ adminName }}</p>
+      </div>
+
+      <div class="topbar-right">
+        <div class="admin-profile">
+          <div class="avatar">{{ adminName.charAt(0) }}</div>
+          <div>
+            <h4>{{ adminName }}</h4>
+            <small>System Admin</small>
+          </div>
+        </div>
+        <button class="logout-btn" (click)="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- ── OVERVIEW TAB ───────────────────────────────────────── -->
+    <div *ngIf="activeTab === 'overview'">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>{{items.length}}</h3>
+          <p>Total Reported Items</p>
+        </div>
+        <div class="stat-card">
+          <h3>{{items.filter(i => getStatus(i) === 'claimed').length}}</h3>
+          <p>Claimed Items</p>
+        </div>
+        <div class="stat-card">
+          <h3>{{usersList.length}}</h3>
+          <p>Registered Users</p>
+        </div>
+        <div class="stat-card">
+          <h3>{{claimsList.filter(i => getStatus(i) === 'pending').length}}</h3>
+          <p>Pending Claims</p>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+          "
+        >
+          <h3 style="margin: 0">Recent Activities</h3>
+          <input
+            type="text"
+            [(ngModel)]="searchText"
+            (ngModelChange)="onSearchChange()"
+            placeholder="🔍 Search activities..."
+            style="
+              padding: 8px 12px;
+              border: 1px solid #ddd;
+              border-radius: 6px;
+              width: 250px;
+              outline: none;
+            "
+          />
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Item Name</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Reported By</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="recentActivities.length === 0">
+              <td colspan="4" style="text-align: center; color: #888">
+                No matching records found.
+              </td>
+            </tr>
+            <tr *ngFor="let item of recentActivities">
+              <td>{{item.name}}</td>
+              <td>
+                <span
+                  [style.background]="item.type === 'lost' ? '#fef3c7' : '#d1fae5'"
+                  [style.color]="item.type === 'lost' ? '#92400e' : '#065f46'"
+                  style="padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600"
+                >
+                  {{ item.type === 'lost' ? '🔴 Lost' : '🟢 Found' }}
+                </span>
+              </td>
+              <td>
+                <span class="badge" [ngClass]="getStatus(item)">{{getStatus(item) | titlecase}}</span>
+              </td>
+              <td>{{item.reportedBy}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── REPORTS TAB ────────────────────────────────────────── -->
+    <div *ngIf="activeTab === 'reports'" class="table-card">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 15px;
+        "
+      >
+        <h3 style="margin: 0">Reports Master List</h3>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <input
+            type="text"
+            [(ngModel)]="searchText"
+            (ngModelChange)="onSearchChange()"
+            placeholder="🔍 Search items, location, or reported by..."
+            style="
+              padding: 8px 12px;
+              border: 1px solid #ddd;
+              border-radius: 6px;
+              width: 250px;
+              outline: none;
+            "
+          />
+          <button class="approve" (click)="loadReportsFromBackend()" style="padding: 8px 16px; white-space:nowrap">
+            🔄 Refresh
+          </button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Item Name</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Reported By</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="filteredItems.length === 0">
+            <td colspan="7" style="text-align: center; color: #888">No matching records found.</td>
+          </tr>
+          <tr *ngFor="let item of filteredItems">
+            <td>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <img
+                  [src]="item.photo || 'assets/images/lost-found.png'"
+                  style="width: 30px; height: 30px; border-radius: 4px; object-fit: cover"
+                  (error)="item.photo = 'assets/images/lost-found.png'"
+                />
+                <span>{{item.name}}</span>
+              </div>
+            </td>
+            <td>
+              <span
+                [style.background]="item.type === 'lost' ? '#fef3c7' : '#d1fae5'"
+                [style.color]="item.type === 'lost' ? '#92400e' : '#065f46'"
+                style="padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600"
+              >
+                {{ item.type === 'lost' ? '🔴 Lost' : '🟢 Found' }}
+              </span>
+            </td>
+            <td>{{item.category}}</td>
+            <td>{{item.location}}</td>
+            <td>{{item.reportedBy}}</td>
+            <td>
+              <span class="badge" [ngClass]="getStatus(item)">{{getStatus(item) | titlecase}}</span>
+            </td>
+            <td class="actions">
+              <!-- Loading spinner -->
+              <span *ngIf="isStatusLoading(item)" style="color:#888; font-size:12px">⏳ Saving...</span>
+
+              <ng-container *ngIf="!isStatusLoading(item)">
+                <button class="view" (click)="viewItem(item)">View</button>
+
+                <!-- Approve: pending → approved (lost) or pending → unclaimed (found) -->
+                <button
+                  *ngIf="canApprove(item)"
+                  class="approve"
+                  style="margin-left: 4px"
+                  (click)="confirmApprove(item)"
+                >
+                  {{ item.type === 'found' ? 'Set Unclaimed' : 'Approve' }}
+                </button>
+
+                <!-- Reject: only when pending -->
+                <button
+                  *ngIf="canReject(item)"
+                  class="reject"
+                  style="margin-left: 4px"
+                  (click)="confirmReject(item)"
+                >
+                  Reject
+                </button>
+
+                <!-- Mark Claimed: unclaimed (found) or approved (lost) -->
+                <button
+                  *ngIf="canMarkClaimed(item)"
+                  class="claimed-btn"
+                  style="margin-left: 4px; padding: 6px 12px"
+                  (click)="confirmClaimed(item)"
+                >
+                  Mark Claimed
+                </button>
+
+                <button
+                  class="reject"
+                  style="margin-left: 4px; padding: 6px 12px"
+                  (click)="confirmDelete(item)"
+                >
+                  Delete
+                </button>
+              </ng-container>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── CLAIMS TAB ─────────────────────────────────────────── -->
+    <div *ngIf="activeTab === 'claims'" class="table-card">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 15px;
+        "
+      >
+        <h3 style="margin: 0">Claims Master List</h3>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <input
+            type="text"
+            [(ngModel)]="searchText"
+            (ngModelChange)="onSearchChange()"
+            placeholder="🔍 Search claimant or status..."
+            style="
+              padding: 8px 12px;
+              border: 1px solid #ddd;
+              border-radius: 6px;
+              width: 250px;
+              outline: none;
+            "
+          />
+          <button class="approve" (click)="loadClaimsFromBackend()" style="padding: 8px 16px; white-space:nowrap">
+            🔄 Refresh
+          </button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Item Name</th>
+            <th>Claimant</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="paginatedClaims.length === 0">
+            <td colspan="4" style="text-align: center; color: #888">No matching records found.</td>
+          </tr>
+          <tr *ngFor="let item of paginatedClaims">
+            <td>{{item.name}}</td>
+            <td>{{item.reportedBy}}</td>
+            <td>
+              <span class="badge" [ngClass]="getStatus(item)">{{getStatus(item) | titlecase}}</span>
+            </td>
+            <td class="actions">
+              <span *ngIf="isStatusLoading(item)" style="color:#888; font-size:12px">⏳ Saving...</span>
+
+              <ng-container *ngIf="!isStatusLoading(item)">
+                <button class="view" (click)="viewItem(item)">Review Proof</button>
+
+                <button
+                  *ngIf="canApprove(item)"
+                  class="approve"
+                  style="margin-left: 4px"
+                  (click)="confirmApprove(item)"
+                >
+                  Approve
+                </button>
+
+                <button
+                  *ngIf="canReject(item)"
+                  class="reject"
+                  style="margin-left: 4px"
+                  (click)="confirmReject(item)"
+                >
+                  Reject
+                </button>
+
+                <button
+                  *ngIf="canMarkClaimed(item)"
+                  class="claimed-btn"
+                  style="margin-left: 4px; padding: 6px 12px"
+                  (click)="confirmClaimed(item)"
+                >
+                  Mark Claimed
+                </button>
+
+                <button
+                  class="reject"
+                  style="margin-left: 4px; padding: 6px 12px"
+                  (click)="confirmDelete(item)"
+                >
+                  Delete
+                </button>
+              </ng-container>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-top: 20px;
+          padding: 10px;
+          border-top: 1px solid #eee;
+        "
+      >
+        <button (click)="prevPage()" [disabled]="claimsCurrentPage === 1" class="page-btn">
+          Previous
+        </button>
+        <span style="font-weight: 600; color: #555">Page {{claimsCurrentPage}}</span>
+        <button
+          (click)="nextPage()"
+          [disabled]="claimsCurrentPage * claimsPerPage >= filteredItems.length"
+          class="page-btn"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+
+    <!-- ── USERS TAB ──────────────────────────────────────────── -->
+    <div *ngIf="activeTab === 'users'" class="table-card">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 15px;
+        "
+      >
+        <h3 style="margin: 0">Registered Users</h3>
+        <input
+          type="text"
+          [(ngModel)]="searchText"
+          (ngModelChange)="onSearchChange()"
+          placeholder="🔍 Search name or email..."
+          style="
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            width: 250px;
+            outline: none;
+          "
+        />
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Type</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="filteredItems.length === 0">
+            <td colspan="5" style="text-align: center; color: #888; padding: 20px">
+              No users found.
+            </td>
+          </tr>
+          <tr *ngFor="let u of filteredItems; let i = index">
+            <td style="color: #888; font-size: 13px">{{ i + 1 }}</td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <div
+                  *ngIf="u.picture"
+                  style="
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 50%;
+                    overflow: hidden;
+                    flex-shrink: 0;
+                  "
+                >
+                  <img
+                    [src]="u.picture"
+                    style="width: 100%; height: 100%; object-fit: cover"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+                <div
+                  *ngIf="!u.picture"
+                  style="
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 50%;
+                    background: #e0e7ff;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: 700;
+                    color: #3b5edb;
+                    font-size: 14px;
+                    flex-shrink: 0;
+                  "
+                >
+                  {{ (u.name || u.email).charAt(0).toUpperCase() }}
+                </div>
+                <span>{{ u.name || 'No Name' }}</span>
+              </div>
+            </td>
+            <td>{{ u.email }}</td>
+            <td>
+              <span
+                *ngIf="u.provider === 'google' || u.google_id"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 5px;
+                  background: #e8f5e9;
+                  color: #2e7d32;
+                  border-radius: 12px;
+                  padding: 4px 12px;
+                  font-size: 12px;
+                  font-weight: 600;
+                "
+              >
+                <img
+                  src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                  width="13"
+                  height="13"
+                  style="vertical-align: middle"
+                />
+                Google
+              </span>
+              <span
+                *ngIf="u.provider === 'email' && !u.google_id"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 5px;
+                  background: #e3f2fd;
+                  color: #1565c0;
+                  border-radius: 12px;
+                  padding: 4px 12px;
+                  font-size: 12px;
+                  font-weight: 600;
+                "
+              >
+                ✉️ Email
+              </span>
+              <span
+                *ngIf="!u.provider && !u.google_id"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 5px;
+                  background: #f3f4f6;
+                  color: #6b7280;
+                  border-radius: 12px;
+                  padding: 4px 12px;
+                  font-size: 12px;
+                  font-weight: 600;
+                "
+              >
+                {{ u.picture ? '🌐 Google' : '✉️ Email' }}
+              </span>
+            </td>
+            <td class="actions">
+              <button class="approve" (click)="editUser(u)">Edit</button>
+              <button class="reject" (click)="removeUser(u)">Remove</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- ── Detail Drawer ──────────────────────────────────────────── -->
+<div class="drawer-backdrop" *ngIf="selectedItem" (click)="closeModal()"></div>
+<div class="drawer" *ngIf="selectedItem">
+  <div class="drawer-header">
+    <h3>{{ selectedItem?.type === 'claim_request' ? '📄 Claim Review' : '📦 Report Review' }}</h3>
+    <button class="close-x" (click)="closeModal()">×</button>
+  </div>
+
+  <div class="image-box">
+    <img
+      [src]="selectedItem.photo || 'assets/images/lost-found.png'"
+      style="width: 100%; height: auto; object-fit: contain; max-height: 350px"
+      (error)="selectedItem.photo = 'assets/images/lost-found.png'"
+    />
+  </div>
+
+  <div class="drawer-body">
+    <div class="info-card">
+      <label>Item Name</label>
+      <p>{{selectedItem.name}}</p>
+    </div>
+
+    <div class="info-card">
+      <label>Type</label>
+      <p>
+        <span
+          [style.background]="selectedItem.type === 'lost' ? '#fef3c7' : '#d1fae5'"
+          [style.color]="selectedItem.type === 'lost' ? '#92400e' : '#065f46'"
+          style="padding: 3px 10px; border-radius: 12px; font-size: 13px; font-weight: 600"
+        >
+          {{ selectedItem.type === 'lost' ? '🔴 Lost' : selectedItem.type === 'claim_request' ? '📄 Claim' : '🟢 Found' }}
+        </span>
+      </p>
+    </div>
+
+    <div class="info-card">
+      <label>Current Status</label>
+      <p>
+        <span class="badge" [ngClass]="getStatus(selectedItem)">
+          {{getStatus(selectedItem) | titlecase}}
+        </span>
+      </p>
+    </div>
+
+    <div class="info-card">
+      <label>Category</label>
+      <p>{{selectedItem.category || 'General'}}</p>
+    </div>
+
+    <div class="info-card">
+      <label>Description / Proof</label>
+      <p>{{selectedItem.description || 'No description provided.'}}</p>
+    </div>
+
+    <div class="info-card">
+      <label>Location</label>
+      <p>{{selectedItem.location || 'N/A'}}</p>
+    </div>
+
+    <div class="info-card">
+      <label>Date</label>
+      <p>{{selectedItem.date | date:'mediumDate'}}</p>
+    </div>
+
+    <div class="info-card">
+      <label>{{ selectedItem?.type === 'claim_request' ? 'Claimant Email' : 'Reported By' }}</label>
+      <p>{{selectedItem.reportedBy}}</p>
+    </div>
+
+    <div
+      class="info-card"
+      *ngIf="selectedItem?.type === 'claim_request' && selectedItem?.claimantName"
+    >
+      <label>Claimant Name</label>
+      <p>{{selectedItem.claimantName}}</p>
+    </div>
+
+    <!-- ── Drawer Action Buttons ── -->
+    <div
+      style="
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 25px;
+        margin-bottom: 20px;
+      "
+    >
+      <!-- Approve / Set Unclaimed -->
+      <button
+        *ngIf="canApprove(selectedItem)"
+        class="approve"
+        style="padding: 10px 22px; font-size: 15px; font-weight: bold"
+        (click)="confirmApprove(selectedItem)"
+      >
+        {{ selectedItem.type === 'found' ? '✅ Set Unclaimed' : '✅ Approve' }}
+      </button>
+
+      <!-- Reject -->
+      <button
+        *ngIf="canReject(selectedItem)"
+        class="reject"
+        style="padding: 10px 22px; font-size: 15px; font-weight: bold"
+        (click)="confirmReject(selectedItem)"
+      >
+        ❌ Reject
+      </button>
+
+      <!-- Mark Claimed -->
+      <button
+        *ngIf="canMarkClaimed(selectedItem)"
+        style="
+          background-color: #f39c12;
+          color: white;
+          border: none;
+          padding: 10px 20px;
+          font-size: 15px;
+          border-radius: 5px;
+          cursor: pointer;
+          font-weight: bold;
+        "
+        (click)="confirmClaimed(selectedItem)"
+      >
+        📦 Mark Claimed
+      </button>
+
+      <!-- Delete -->
+      <button
+        class="reject"
+        style="padding: 10px 20px; font-size: 15px; font-weight: bold"
+        (click)="confirmDelete(selectedItem)"
+      >
+        🗑️ Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Confirm Dialog ─────────────────────────────────────────── -->
+<div class="confirm-backdrop" *ngIf="confirmAction">
+  <div class="confirm-box">
+    <h3>Confirm Action</h3>
+    <p>{{confirmMessage}}</p>
+    <div class="confirm-actions">
+      <button
+        [ngClass]="{'reject': confirmAction === 'delete', 'approve': confirmAction !== 'delete'}"
+        (click)="executeAction()"
+      >
+        Confirm
+      </button>
+      <button class="close" (click)="cancelAction()">Cancel</button>
+    </div>
+  </div>
+</div>

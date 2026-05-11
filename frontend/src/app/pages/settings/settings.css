@@ -1,0 +1,116 @@
+/* =========================
+   RESET
+========================= */
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{ font-family:Arial, Helvetica, sans-serif; background:#f4f6fb; overflow-x:hidden; }
+
+/* =========================
+   LAYOUT
+========================= */
+.dashboard-layout{ display:flex; min-height:100vh; }
+
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar{ width:300px; background: linear-gradient(to bottom, #00133d, #07215d); color:white; padding:25px 20px; position:fixed; left:0; top:0; bottom:0; transition:.4s; z-index:99999; }
+.sidebar-hidden{ width:0; padding:0; overflow:hidden; }
+
+/* LOGO */
+.sidebar-logo{ display:flex; align-items:center; gap:15px; position:relative; margin-bottom:25px; }
+.sidebar-logo img{ width:70px; height:70px; border-radius:15px; }
+.logo-text h2{ font-size:28px; }
+.logo-text p{ font-size:13px; opacity:.7; }
+
+/* BUTTONS */
+.hide-sidebar-btn{ position:absolute; right:-10px; top:5px; width:45px; height:45px; border:none; border-radius:12px; background:#ff9800; color:white; font-size:24px; cursor:pointer; }
+.show-sidebar-btn{ position:fixed; top:20px; left:20px; width:60px; height:60px; border:none; border-radius:15px; background:#ff9800; color:white; font-size:28px; cursor:pointer; z-index:999999; }
+
+/* SIDEBAR PROFILE */
+.profile-wrapper{ margin-bottom:30px; }
+.profile-sidebar-btn{ display:flex; align-items:center; gap:15px; background:rgba(255,255,255,.12); padding:15px; border-radius:18px; transition: 0.3s; cursor: pointer; }
+.profile-sidebar-btn:hover { background:rgba(255,255,255,.20); }
+
+.small-avatar{ width:55px; height:55px; border-radius:50%; background:#ff9800; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:bold; overflow: hidden; }
+.sidebar-profile-image { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+/* SIDEBAR MENU */
+.sidebar-menu{ display:flex; flex-direction:column; gap:16px; }
+.sidebar-menu a, .logout-btn{ text-decoration:none; color:white; padding:16px 18px; border-radius:15px; font-size:20px; transition:.3s; border:none; background:none; cursor:pointer; text-align: left; }
+.sidebar-menu a:hover, .active-link{ background:rgba(255,255,255,.12); }
+.logout-btn{ background:#ff5b5b; margin-top:20px; font-weight:bold; text-align: center; }
+
+/* =========================
+   MAIN CONTENT
+========================= */
+.main-content{ margin-left:300px; width:100%; padding:35px; transition:.4s; }
+.main-expand{ margin-left:0; }
+
+/* SETTINGS HEADER */
+.settings-header{ margin-bottom:35px; }
+.settings-header h1{ font-size:60px; color:#071c4d; }
+.settings-header p{ font-size:22px; color:#777; }
+.settings-container{ display:grid; grid-template-columns:1fr 1fr; gap:25px; }
+.settings-card{ background:#091f58; border-radius:28px; padding:30px; color:white; }
+.card-title{ font-size:30px; color:#ffb300; margin-bottom:25px; font-weight:bold; }
+
+/* SETTINGS MAIN PROFILE AVATAR */
+.settings-avatar-wrapper { position: relative; width: 130px; height: 130px; border-radius: 50%; cursor: pointer; overflow: hidden; border: 4px solid #ff9800; display: flex; align-items: center; justify-content: center; background: #ff9800; color: white; font-size: 50px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+.main-profile-image { width: 100%; height: 100%; object-fit: cover; }
+.main-avatar-placeholder { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+
+.avatar-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; opacity: 0; transition: 0.3s ease-in-out; font-size: 16px; font-weight: bold; color: white; }
+.settings-avatar-wrapper:hover .avatar-overlay { opacity: 1; }
+
+/* INPUTS */
+.setting-group{ margin-bottom:22px; }
+.setting-group label{ display:block; margin-bottom:10px; font-size:17px; font-weight:bold; }
+.setting-group input{ width:100%; background:#2b0a00; border:2px solid #29457a; border-radius:16px; padding:18px; color:white; font-size:17px; outline:none; }
+
+.save-btn, .logout-settings-btn{ width:100%; border:none; background:#ff9800; color:white; padding:18px; border-radius:18px; font-size:20px; font-weight:bold; cursor:pointer; transition:0.3s; }
+.save-btn:hover { background: #e68a00; }
+.logout-settings-btn{ background:#ff5b5b; }
+.logout-settings-btn:hover { background: #e04a4a; }
+
+/* TOGGLE SWITCH */
+.toggle-group{ display:flex; justify-content:space-between; margin-bottom:20px; align-items:center; font-size:18px; }
+.switch{ position:relative; display:inline-block; width:60px; height:34px; }
+.switch input{ opacity:0; }
+.slider{ position:absolute; inset:0; background:#ccc; border-radius:34px; cursor:pointer; }
+.slider::before{ content:""; position:absolute; width:26px; height:26px; left:4px; bottom:4px; background:white; border-radius:50%; transition:.4s; }
+.switch input:checked + .slider{ background:#ff9800; }
+.switch input:checked + .slider::before{ transform:translateX(26px); }
+
+/* APPEARANCE */
+.appearance-buttons{ display:flex; gap:15px; }
+.mode-btn{ flex:1; border:none; padding:18px; border-radius:16px; background:#20386f; color:white; cursor:pointer; font-size:18px; font-weight:bold; transition:0.3s; }
+.active-mode{ background:#ff9800; }
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .main-content{ margin-left:0; padding:20px; }
+  .settings-container{ grid-template-columns:1fr; }
+}
+
+/* PASSWORD INPUT STYLING */
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrapper input {
+  width: 100%;
+  padding-right: 45px; /* Space para sa eye icon */
+}
+
+.eye-icon {
+  position: absolute;
+  right: 15px;
+  cursor: pointer;
+  color: #ff9800;
+  font-size: 18px;
+  user-select: none;
+  font-family: 'Material Icons', sans-serif; /* Optional: if using material icons */
+}
+
+.eye-icon:hover { color: #e68a00; }

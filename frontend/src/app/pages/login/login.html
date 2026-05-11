@@ -1,0 +1,132 @@
+<div class="page">
+  <div class="login-container">
+    <!-- LEFT SIDE: Illustration -->
+    <div class="left">
+      <img src="assets/lost-found.png" class="illustration" alt="Lost & Found" />
+    </div>
+
+    <!-- RIGHT SIDE: Form -->
+    <div class="right">
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Sign in to your account</p>
+
+      <!-- ── Error Banner ── -->
+      @if (errorMsg) {
+      <div class="error-banner">
+        <span>⚠️ {{ errorMsg }}</span>
+        <button class="close-err" (click)="errorMsg = ''">✕</button>
+      </div>
+      }
+
+      <!-- ── Google Sign-In Button ── -->
+      <div class="google-wrapper">
+        @if (googleLoading) {
+        <div class="google-loading">
+          <div class="spinner"></div>
+          <span>Signing in with Google...</span>
+        </div>
+        }
+        <div id="google-signin-btn" [class.hidden]="googleLoading"></div>
+      </div>
+
+      <!-- ── Divider ── -->
+      <div class="divider">
+        <span class="divider-line"></span>
+        <span class="divider-text">or sign in with email</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <!-- ── Login Form ── -->
+      <form (ngSubmit)="login()">
+        <label>Email Address</label>
+        <div class="input-group">
+          <span class="icon">✉</span>
+          <input
+            type="text"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="Enter your email"
+            [disabled]="loading"
+          />
+        </div>
+
+        <label>Password</label>
+        <div class="input-group">
+          <span class="icon">🔒</span>
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="Enter password"
+            [(ngModel)]="password"
+            name="password"
+            [disabled]="loading"
+          />
+          <span class="icon eye" (click)="togglePassword()">
+            {{ showPassword ? '🙈' : '👁' }}
+          </span>
+        </div>
+
+        <div class="options">
+          <label class="remember"> <input type="checkbox" /> Remember Me </label>
+          <a href="#" (click)="openForgotModal($event)">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="login-btn" [disabled]="loading">
+          @if (loading) {
+          <span class="btn-spinner"></span> Signing in... } @else { Login }
+        </button>
+      </form>
+
+      <p class="register">
+        Don't have an account?
+        <a routerLink="/register">Register</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ── Forgot Password Modal ─────────────────────────────── -->
+@if (showForgotModal) {
+<div class="modal-backdrop" (click)="closeForgotModal()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <!-- Success state -->
+    @if (forgotSuccess) {
+    <div class="modal-success">
+      <div class="success-icon">✉️</div>
+      <h3>Check Your Email</h3>
+      <p>
+        If <strong>{{ forgotEmail }}</strong> is registered, a password reset link has been sent to
+        your inbox.
+      </p>
+      <p class="hint">Check your spam folder if you don't see it within a minute.</p>
+      <button class="modal-btn" (click)="closeForgotModal()">Done</button>
+    </div>
+    } @else {
+    <!-- Form state -->
+    <button class="modal-close" (click)="closeForgotModal()">×</button>
+    <h3>Forgot Password?</h3>
+    <p class="modal-sub">Enter your registered email and we'll send you a reset link.</p>
+
+    @if (forgotError) {
+    <div class="modal-error">⚠️ {{ forgotError }}</div>
+    }
+
+    <label>Email Address</label>
+    <div class="input-group" style="margin-top: 6px">
+      <span class="icon">✉</span>
+      <input
+        type="email"
+        [(ngModel)]="forgotEmail"
+        name="forgotEmail"
+        placeholder="your@email.com"
+        [disabled]="forgotLoading"
+      />
+    </div>
+
+    <button class="modal-btn" (click)="sendForgotPassword()" [disabled]="forgotLoading">
+      @if (forgotLoading) {
+      <span class="btn-spinner"></span> Sending... } @else { Send Reset Link }
+    </button>
+    }
+  </div>
+</div>
+}

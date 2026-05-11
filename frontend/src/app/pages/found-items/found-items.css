@@ -1,0 +1,517 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:#f5f7fb;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.dashboard-layout{
+  display:flex;
+  min-height:100vh;
+  background:#f5f7fb;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+  width:300px;
+
+  background:
+  linear-gradient(
+    to bottom,
+    #00133d,
+    #07215d
+  );
+
+  color:white;
+
+  padding:25px 20px;
+
+  position:fixed;
+
+  left:0;
+  top:0;
+  bottom:0;
+
+  transition:.4s;
+
+  overflow:hidden;
+
+  z-index:999;
+}
+
+/* HIDE SIDEBAR */
+
+.sidebar-hidden{
+  width:0;
+  padding:0;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.sidebar-logo{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  position:relative;
+  margin-bottom:25px;
+}
+
+.sidebar-logo img{
+  width:70px;
+  height:70px;
+  border-radius:15px;
+}
+
+.logo-text h2{
+  font-size:28px;
+  line-height:1.1;
+}
+
+.logo-text p{
+  font-size:13px;
+  opacity:.7;
+}
+
+/* =========================
+   HIDE SIDEBAR BUTTON
+========================= */
+
+.hide-sidebar-btn{
+  position:absolute;
+  right:-10px;
+  top:5px;
+
+  width:45px;
+  height:45px;
+
+  border:none;
+  border-radius:12px;
+
+  background:#ff9800;
+  color:white;
+
+  font-size:24px;
+
+  cursor:pointer;
+
+  box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+
+/* SHOW SIDEBAR BUTTON */
+
+.show-sidebar-btn{
+  position:fixed;
+  top:20px;
+  left:20px;
+
+  z-index:9999;
+
+  width:60px;
+  height:60px;
+
+  border:none;
+  border-radius:15px;
+
+  background:#ff9800;
+  color:white;
+
+  font-size:28px;
+
+  cursor:pointer;
+
+  box-shadow:0 5px 20px rgba(0,0,0,.3);
+}
+
+/* =========================
+   PROFILE CARD
+========================= */
+
+.profile-wrapper{
+  margin-bottom:30px;
+}
+
+.profile-sidebar-btn{
+  display:flex;
+  align-items:center;
+  gap:15px;
+
+  background:rgba(255,255,255,.12);
+
+  padding:15px;
+
+  border-radius:18px;
+}
+
+.small-avatar{
+  width:55px;
+  height:55px;
+
+  border-radius:50%;
+
+  background:#ff9800;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:24px;
+  font-weight:bold;
+}
+
+.profile-sidebar-btn h3{
+  font-size:22px;
+  margin-bottom:5px;
+}
+
+.profile-sidebar-btn p{
+  font-size:14px;
+  opacity:.8;
+}
+
+/* =========================
+   SIDEBAR MENU
+========================= */
+
+.sidebar-menu{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.sidebar-menu a,
+.logout-btn{
+  text-decoration:none;
+  color:white;
+
+  padding:16px 18px;
+
+  border-radius:15px;
+
+  font-size:20px;
+
+  transition:.3s;
+
+  border:none;
+  background:none;
+
+  cursor:pointer;
+
+  text-align:left;
+}
+
+.sidebar-menu a:hover,
+.active-link{
+  background:rgba(255,255,255,.12);
+}
+
+/* =========================
+   LOGOUT BUTTON
+========================= */
+
+.logout-btn{
+  background:#ff5b5b;
+  margin-top:20px;
+  text-align:center;
+  font-weight:bold;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content{
+  margin-left:300px;
+  width:100%;
+  padding:35px;
+  transition:.4s;
+}
+
+/* AUTO EXPAND */
+
+.main-expand{
+  margin-left:0;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+
+.topbar{
+  margin-bottom:35px;
+}
+
+.topbar h1{
+  font-size:60px;
+  color:#071c4d;
+  margin-bottom:10px;
+}
+
+.topbar p{
+  font-size:24px;
+  color:#777;
+}
+
+/* =========================
+   REPORT CARD
+========================= */
+
+.report-card{
+  background:#091f58;
+  border-radius:30px;
+  padding:40px;
+  color:white;
+}
+
+/* TITLE */
+
+.report-title{
+  color:#ffb300;
+  font-size:55px;
+  font-weight:bold;
+
+  margin-bottom:40px;
+
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+/* =========================
+   FORM GRID
+========================= */
+
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+
+.form-group{
+  display:flex;
+  flex-direction:column;
+  margin-bottom:25px;
+}
+
+.form-group label{
+  font-size:18px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+  background:#3b0b00;
+
+  border:2px solid #29457a;
+
+  border-radius:18px;
+
+  padding:20px;
+
+  font-size:18px;
+
+  color:white;
+
+  outline:none;
+
+  transition:.3s;
+}
+
+/* PLACEHOLDER */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder{
+  color:#b7b7b7;
+}
+
+/* FOCUS */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+  border-color:#ff9800;
+  box-shadow:0 0 10px rgba(255,152,0,.3);
+}
+
+/* TEXTAREA */
+
+.form-group textarea{
+  resize:none;
+  min-height:140px;
+}
+
+/* FULL WIDTH */
+
+.full-width{
+  grid-column:1 / -1;
+}
+
+/* =========================
+   IMAGE PREVIEW
+========================= */
+
+.preview-box{
+  margin-top:20px;
+}
+
+.preview-box img{
+  width:220px;
+  border-radius:20px;
+  border:4px solid rgba(255,255,255,.15);
+}
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
+
+.submit-btn{
+  width:100%;
+
+  margin-top:35px;
+
+  border:none;
+
+  background:#ff9800;
+  color:white;
+
+  font-size:28px;
+  font-weight:bold;
+
+  padding:24px;
+
+  border-radius:22px;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.submit-btn:hover{
+  transform:scale(1.02);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+  .sidebar{
+    width:100%;
+    position:relative;
+    min-width:100%;
+  }
+
+  .main-content{
+    margin-left:0;
+    padding:20px;
+  }
+
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .topbar h1{
+    font-size:40px;
+  }
+
+  .report-title{
+    font-size:38px;
+  }
+
+  .report-card{
+    padding:25px;
+  }
+
+}
+
+/* =========================
+   SUCCESS / ERROR BANNERS
+========================= */
+
+.success-banner {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  border-left: 5px solid #28a745;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  animation: fadeIn 0.3s ease;
+}
+
+.error-banner {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-left: 5px solid #dc3545;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   SIDEBAR FOOTER / LOGOUT
+========================= */
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 20px 0 10px;
+}
+
+.logout-link {
+  display: block;
+  width: 100%;
+  background: rgba(255, 91, 91, 0.15);
+  color: #ff5b5b;
+  border: 1px solid rgba(255, 91, 91, 0.3);
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.logout-link:hover {
+  background: rgba(255, 91, 91, 0.3);
+}
+
+/* Disabled submit button */
+.submit-btn:disabled {
+  cursor: not-allowed;
+  transform: none;
+}

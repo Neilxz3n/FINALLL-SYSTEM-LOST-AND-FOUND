@@ -1,0 +1,100 @@
+<div class="page">
+  <div class="login-container">
+    <!-- FORM SIDE -->
+    <div class="right">
+      <div class="card">
+        <h2>Create Your Account</h2>
+
+        <!-- ── Error Banner ── -->
+        @if (errorMsg) {
+        <div class="error-banner">
+          <span>⚠️ {{ errorMsg }}</span>
+          <button class="close-err" (click)="errorMsg = ''">✕</button>
+        </div>
+        }
+
+        <!-- ── Google Sign-Up Button ── -->
+        <div class="google-wrapper">
+          @if (googleLoading) {
+          <div class="google-loading">
+            <div class="spinner"></div>
+            <span>Connecting with Google...</span>
+          </div>
+          }
+          <div id="google-signup-btn" [class.hidden]="googleLoading"></div>
+        </div>
+
+        <!-- ── Divider ── -->
+        <div class="divider">
+          <span class="divider-line"></span>
+          <span class="divider-text">or register with email</span>
+          <span class="divider-line"></span>
+        </div>
+
+        <form (ngSubmit)="register()">
+          <!-- NAME -->
+          <label>Username</label>
+          <div class="input-group">
+            <span class="icon">👤</span>
+            <input
+              type="text"
+              [(ngModel)]="name"
+              name="name"
+              placeholder="Enter your full name"
+              [disabled]="loading"
+            />
+          </div>
+
+          <!-- EMAIL -->
+          <label>Email Address</label>
+          <div class="input-group">
+            <span class="icon">✉</span>
+            <input
+              type="email"
+              [(ngModel)]="email"
+              name="email"
+              placeholder="email@address.com"
+              [disabled]="loading"
+            />
+          </div>
+
+          <!-- PASSWORD -->
+          <label>Password</label>
+          <div class="input-group">
+            <span class="icon">🔒</span>
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="password"
+              name="password"
+              placeholder="Minimum 6 characters"
+              [disabled]="loading"
+            />
+            <span class="eye" (click)="togglePassword()"> {{ showPassword ? '🙈' : '👁' }} </span>
+          </div>
+
+          <!-- BUTTON -->
+          <button class="create-btn" type="submit" [disabled]="loading">
+            @if (loading) {
+            <span class="btn-spinner"></span> Creating account... } @else { Create Account }
+          </button>
+        </form>
+
+        <p class="terms">
+          By creating an account, you agree to the
+          <a href="#">Terms of Service</a> and
+          <a href="#">Privacy Policy</a>
+        </p>
+
+        <p class="login-link">
+          Already have an account?
+          <a routerLink="/login">Log in here</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- IMAGE SIDE -->
+    <div class="left">
+      <img src="assets/lost-found.png" class="illustration" alt="Lost & Found" />
+    </div>
+  </div>
+</div>

@@ -1,0 +1,396 @@
+<div class="dashboard-layout">
+  <aside class="sidebar" [class.sidebar-hidden]="hideSidebar">
+    <div class="sidebar-logo">
+      <img src="assets/lost-found.png" alt="Logo" />
+      <div class="logo-text">
+        <h2>Lost&Found</h2>
+        <p>Management System</p>
+      </div>
+      <button class="hide-sidebar-btn" (click)="toggleSidebar()">☰</button>
+    </div>
+
+    <div class="profile-wrapper">
+      <div class="profile-sidebar-btn">
+        <div class="small-avatar">
+          <img
+            *ngIf="profileImage"
+            [src]="profileImage"
+            alt="Profile"
+            style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover"
+          />
+
+          <span *ngIf="!profileImage">{{ welcomeName.charAt(0) }}</span>
+        </div>
+        <div>
+          <h3>{{ welcomeName }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-menu">
+      <a routerLink="/dashboard" routerLinkActive="active-link">🏠 Dashboard</a>
+      <a routerLink="/found-items" routerLinkActive="active-link">📦 Report Items</a>
+      <a routerLink="/lost-items" routerLinkActive="active-link">📄 Claims</a>
+      <a routerLink="/settings" routerLinkActive="active-link">⚙️ Settings</a>
+    </nav>
+  </aside>
+
+  <button class="show-sidebar-btn" *ngIf="hideSidebar" (click)="toggleSidebar()">☰</button>
+
+  <main class="main-content" [class.main-expand]="hideSidebar">
+    <div class="topbar">
+      <div>
+        <h1>Welcome {{ welcomeName }}</h1>
+        <p>Lost & Found Dashboard</p>
+      </div>
+    </div>
+
+    <div class="filters">
+      <select [(ngModel)]="selectedCategory" (change)="applyFilters()">
+        <option value="">Category</option>
+        <option>Gadgets</option>
+        <option>Accessories</option>
+        <option>Documents</option>
+        <option>Others</option>
+      </select>
+
+      <select [(ngModel)]="selectedLocation" (change)="applyFilters()">
+        <option value="">Location</option>
+        <option>Villanueva</option>
+        <option>Jasaan</option>
+        <option>Cagayan de Oro</option>
+      </select>
+
+      <select [(ngModel)]="selectedStatus" (change)="applyFilters()">
+        <option value="">Status</option>
+        <option>claimed</option>
+        <option>unclaimed</option>
+        <option>pending</option>
+      </select>
+
+      <input
+        type="text"
+        placeholder="Search item..."
+        [(ngModel)]="searchText"
+        (input)="applyFilters()"
+      />
+    </div>
+
+    <div class="table-card">
+      <div class="table-title">Recent Reports</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Photo</th>
+            <th>Item</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Reported By</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of paginatedItems">
+            <td>
+              <img [src]="item.photo" class="item-image" alt="Item" />
+            </td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.location }}</td>
+            <td>
+              <span class="status" [ngClass]="item.status"> {{ item.status }} </span>
+            </td>
+            <td>{{ item.date | date:'MMM dd, yyyy' }}</td>
+            <td>{{ item.reportedBy }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center">
+      <button (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+      <span>Page {{currentPage}}</span>
+      <button (click)="nextPage()" [disabled]="currentPage * itemsPerPage >= filteredItems.length">
+        Next
+      </button>
+    </div>
+
+    <!-- ── My Report Items ────────────────────────────────────────── -->
+    <div class="table-card" style="margin-top: 28px">
+      <div
+        class="table-title"
+        style="display: flex; justify-content: space-between; align-items: center"
+      >
+        <span>📦 My Report Items</span>
+        <span style="font-size: 13px; color: #888; font-weight: 400">
+          Status updates automatically when admin reviews your report
+        </span>
+      </div>
+
+      <table *ngIf="myReports.length > 0">
+        <thead>
+          <tr>
+            <th>Photo</th>
+            <th>Item Name</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of myReports">
+            <td>
+              <img
+                [src]="r.photo || 'assets/images/lost-found.png'"
+                style="width: 40px; height: 40px; border-radius: 6px; object-fit: cover"
+              />
+            </td>
+            <td style="font-weight: 600">{{ r.name }}</td>
+            <td>{{ r.category }}</td>
+            <td>{{ r.location }}</td>
+            <td>{{ r.date | date:'MMM dd, yyyy' }}</td>
+            <td>
+              <!-- Approved -->
+              <span
+                *ngIf="r.statusClass === 'approved'"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 5px;
+                  padding: 5px 12px;
+                  border-radius: 20px;
+                  font-size: 12px;
+                  font-weight: 700;
+                  background: #dcfce7;
+                  color: #166534;
+                "
+                >✅ Approved</span
+              >
+
+              <!-- Rejected -->
+              <span
+                *ngIf="r.statusClass === 'rejected'"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 5px;
+                  padding: 5px 12px;
+                  border-radius: 20px;
+                  font-size: 12px;
+                  font-weight: 700;
+                  background: #fee2e2;
+                  color: #991b1b;
+                "
+                >❌ Rejected</span
+              >
+
+              <!-- Claimed -->
+              <span
+                *ngIf="r.statusClass === 'claimed'"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 5px;
+                  padding: 5px 12px;
+                  border-radius: 20px;
+                  font-size: 12px;
+                  font-weight: 700;
+                  background: #dbeafe;
+                  color: #1e40af;
+                "
+                >📦 Claimed</span
+              >
+
+              <!-- Unclaimed -->
+              <span
+                *ngIf="r.statusClass === 'unclaimed'"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 5px;
+                  padding: 5px 12px;
+                  border-radius: 20px;
+                  font-size: 12px;
+                  font-weight: 700;
+                  background: #f3f4f6;
+                  color: #374151;
+                "
+                >🔓 Unclaimed</span
+              >
+
+              <!-- Pending -->
+              <span
+                *ngIf="r.statusClass === 'pending' || !r.statusClass"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 5px;
+                  padding: 5px 12px;
+                  border-radius: 20px;
+                  font-size: 12px;
+                  font-weight: 700;
+                  background: #fef3c7;
+                  color: #92400e;
+                "
+                >⏳ Pending</span
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="myReports.length === 0" style="text-align: center; padding: 32px; color: #9ca3af">
+        <p style="font-size: 32px">📬</p>
+        <p style="margin-top: 8px">You haven’t submitted any item reports yet.</p>
+        <a
+          routerLink="/found-items"
+          style="
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 20px;
+            background: #3b5edb;
+            color: #fff;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+          "
+          >Report an Item</a
+        >
+      </div>
+    </div>
+
+    <!-- ── My Claim Requests ───────────────────────────────────────── -->
+    <div class="table-card" style="margin-top: 28px">
+      <div
+        class="table-title"
+        style="display: flex; justify-content: space-between; align-items: center"
+      >
+        <span>📄 My Claim Requests</span>
+        <span style="font-size: 13px; color: #888; font-weight: 400"
+          >Updates automatically when admin reviews your claim</span
+        >
+      </div>
+
+      <table *ngIf="myClaims.length > 0">
+        <thead>
+          <tr>
+            <th>Item Name</th>
+            <th>Description</th>
+            <th>Location</th>
+            <th>Date Submitted</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of myClaims">
+            <td style="font-weight: 600">{{ c.name }}</td>
+            <td
+              style="
+                max-width: 220px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+              "
+            >
+              {{ c.description }}
+            </td>
+            <td>{{ c.location || 'N/A' }}</td>
+            <td>{{ c.date | date:'MMM dd, yyyy' }}</td>
+            <td>
+              <!-- Approved -->
+              <span
+                *ngIf="c.statusClass === 'approved'"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 5px;
+                  padding: 5px 12px;
+                  border-radius: 20px;
+                  font-size: 12px;
+                  font-weight: 700;
+                  background: #dcfce7;
+                  color: #166534;
+                "
+              >
+                ✅ Approved
+              </span>
+              <!-- Rejected -->
+              <span
+                *ngIf="c.statusClass === 'rejected'"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 5px;
+                  padding: 5px 12px;
+                  border-radius: 20px;
+                  font-size: 12px;
+                  font-weight: 700;
+                  background: #fee2e2;
+                  color: #991b1b;
+                "
+              >
+                ❌ Rejected
+              </span>
+              <!-- Claimed / Completed -->
+              <span
+                *ngIf="c.statusClass === 'claimed'"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 5px;
+                  padding: 5px 12px;
+                  border-radius: 20px;
+                  font-size: 12px;
+                  font-weight: 700;
+                  background: #dbeafe;
+                  color: #1e40af;
+                "
+              >
+                📦 Claimed
+              </span>
+              <!-- Pending -->
+              <span
+                *ngIf="c.statusClass === 'pending' || !c.statusClass"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 5px;
+                  padding: 5px 12px;
+                  border-radius: 20px;
+                  font-size: 12px;
+                  font-weight: 700;
+                  background: #fef3c7;
+                  color: #92400e;
+                "
+              >
+                ⏳ Pending Review
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="myClaims.length === 0" style="text-align: center; padding: 32px; color: #9ca3af">
+        <p style="font-size: 32px">📋</p>
+        <p style="margin-top: 8px">You haven't submitted any claim requests yet.</p>
+        <a
+          routerLink="/lost-items"
+          style="
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 20px;
+            background: #3b5edb;
+            color: #fff;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+          "
+        >
+          Submit a Claim
+        </a>
+      </div>
+    </div>
+  </main>
+</div>

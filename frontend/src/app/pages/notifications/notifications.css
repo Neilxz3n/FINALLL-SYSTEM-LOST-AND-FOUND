@@ -1,0 +1,637 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:#f4f6fb;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.dashboard-layout{
+  display:flex;
+  min-height:100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+  width:300px;
+
+  background:
+  linear-gradient(
+    to bottom,
+    #00133d,
+    #07215d
+  );
+
+  color:white;
+
+  padding:25px 20px;
+
+  position:fixed;
+
+  left:0;
+  top:0;
+  bottom:0;
+
+  transition:.4s;
+
+  overflow:visible;
+
+  z-index:999;
+}
+
+/* HIDE SIDEBAR */
+
+.sidebar-hidden{
+  width:0;
+  padding:0;
+  overflow:hidden;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.sidebar-logo{
+  display:flex;
+  align-items:center;
+  gap:15px;
+
+  position:relative;
+
+  margin-bottom:25px;
+}
+
+.sidebar-logo img{
+  width:70px;
+  height:70px;
+
+  border-radius:15px;
+}
+
+.logo-text h2{
+  font-size:28px;
+  line-height:1.1;
+}
+
+.logo-text p{
+  font-size:13px;
+  opacity:.7;
+}
+
+/* =========================
+   HIDE BUTTON
+========================= */
+
+.hide-sidebar-btn{
+  position:absolute;
+
+  right:-10px;
+  top:5px;
+
+  width:45px;
+  height:45px;
+
+  border:none;
+  border-radius:12px;
+
+  background:#ff9800;
+  color:white;
+
+  font-size:24px;
+
+  cursor:pointer;
+
+  z-index:99999;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+
+/* SHOW BUTTON */
+
+.show-sidebar-btn{
+  position:fixed;
+
+  top:20px;
+  left:20px;
+
+  z-index:999999;
+
+  width:60px;
+  height:60px;
+
+  border:none;
+  border-radius:15px;
+
+  background:#ff9800;
+  color:white;
+
+  font-size:28px;
+
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  box-shadow:0 5px 20px rgba(0,0,0,.3);
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile-wrapper{
+  margin-bottom:30px;
+}
+
+.profile-sidebar-btn{
+  display:flex;
+  align-items:center;
+  gap:15px;
+
+  background:rgba(255,255,255,.12);
+
+  padding:15px;
+
+  border-radius:18px;
+}
+
+.small-avatar{
+  width:55px;
+  height:55px;
+
+  border-radius:50%;
+
+  background:#ff9800;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:24px;
+  font-weight:bold;
+}
+
+.profile-sidebar-btn h3{
+  font-size:22px;
+}
+
+.profile-sidebar-btn p{
+  font-size:14px;
+  opacity:.8;
+}
+
+/* =========================
+   SIDEBAR MENU
+========================= */
+
+.sidebar-menu{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.sidebar-menu a,
+.logout-btn{
+  text-decoration:none;
+
+  color:white;
+
+  padding:16px 18px;
+
+  border-radius:15px;
+
+  font-size:20px;
+
+  transition:.3s;
+
+  border:none;
+  background:none;
+
+  cursor:pointer;
+
+  text-align:left;
+}
+
+.sidebar-menu a:hover,
+.active-link{
+  background:rgba(255,255,255,.12);
+}
+
+/* =========================
+   LOGOUT
+========================= */
+
+.logout-btn{
+  background:#ff5b5b;
+  margin-top:20px;
+  text-align:center;
+  font-weight:bold;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content{
+  margin-left:300px;
+
+  width:100%;
+
+  padding:35px;
+
+  transition:.4s;
+}
+
+/* AUTO EXPAND */
+
+.main-expand{
+  margin-left:0;
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.page{
+  width:100%;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.title{
+  font-size:65px;
+  font-weight:800;
+
+  color:#071225;
+
+  margin-bottom:35px;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.notif-container{
+  background:white;
+
+  border-radius:30px;
+
+  padding:28px;
+
+  box-shadow:0 10px 35px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   TABS
+========================= */
+
+.tabs{
+  display:flex;
+  align-items:center;
+  gap:28px;
+
+  border-bottom:1px solid #e5e7eb;
+
+  padding-bottom:18px;
+
+  margin-bottom:25px;
+
+  flex-wrap:wrap;
+}
+
+.tab{
+  position:relative;
+
+  cursor:pointer;
+
+  font-size:17px;
+  font-weight:700;
+
+  color:#64748b;
+
+  transition:.3s;
+
+  padding-bottom:10px;
+}
+
+.tab:hover{
+  color:#2563eb;
+}
+
+/* ACTIVE */
+
+.tab.active{
+  color:#2563eb;
+}
+
+.tab.active::after{
+  content:"";
+
+  position:absolute;
+
+  left:0;
+  bottom:-18px;
+
+  width:100%;
+  height:4px;
+
+  border-radius:30px;
+
+  background:#2563eb;
+}
+
+/* =========================
+   BADGES
+========================= */
+
+.green-badge{
+  background:#22c55e;
+
+  color:white;
+
+  font-size:11px;
+
+  padding:3px 8px;
+
+  border-radius:20px;
+
+  margin-left:6px;
+}
+
+/* =========================
+   MARK BUTTON
+========================= */
+
+.mark-btn{
+  margin-left:auto;
+
+  border:none;
+
+  background:#eff6ff;
+  color:#2563eb;
+
+  padding:12px 20px;
+
+  border-radius:14px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.mark-btn:hover{
+  background:#2563eb;
+  color:white;
+}
+
+/* =========================
+   LIST
+========================= */
+
+.notif-list{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.notification-card{
+  display:flex;
+  align-items:center;
+  gap:20px;
+
+  padding:24px;
+
+  border-radius:24px;
+
+  background:linear-gradient(
+    to right,
+    #ffffff,
+    #f8fbff
+  );
+
+  border:1px solid #edf2f7;
+
+  transition:.3s;
+}
+
+.notification-card:hover{
+  transform:translateY(-3px);
+
+  box-shadow:0 12px 28px rgba(37,99,235,0.12);
+}
+
+/* UNREAD */
+
+.notification-card.unread{
+  border-left:6px solid #2563eb;
+  background:#f5f9ff;
+}
+
+/* =========================
+   ICON
+========================= */
+
+.icon{
+  width:60px;
+  height:60px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:20px;
+
+  background:linear-gradient(
+    to bottom right,
+    #2563eb,
+    #1e3a8a
+  );
+
+  color:white;
+
+  font-size:24px;
+
+  flex-shrink:0;
+
+  box-shadow:0 8px 20px rgba(37,99,235,0.25);
+}
+
+/* =========================
+   MESSAGE AREA
+========================= */
+
+.message-area{
+  flex:1;
+}
+
+.notif-title{
+  font-size:20px;
+  font-weight:800;
+
+  color:#071225;
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.status{
+  padding:9px 16px;
+
+  border-radius:30px;
+
+  font-size:12px;
+  font-weight:700;
+
+  text-transform:capitalize;
+}
+
+.status.pending{
+  background:#fef3c7;
+  color:#b45309;
+}
+
+.status.success{
+  background:#dcfce7;
+  color:#15803d;
+}
+
+.status.rejected{
+  background:#fee2e2;
+  color:#b91c1c;
+}
+
+/* =========================
+   TIME
+========================= */
+
+.time{
+  width:90px;
+
+  font-size:13px;
+
+  color:#64748b;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.view-btn{
+  border:none;
+
+  padding:11px 18px;
+
+  border-radius:14px;
+
+  background:linear-gradient(
+    to right,
+    #2563eb,
+    #1e3a8a
+  );
+
+  color:white;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.view-btn:hover{
+  transform:scale(1.05);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1000px){
+
+  .main-content{
+    margin-left:0;
+    padding:20px;
+  }
+
+  .notification-card{
+    flex-wrap:wrap;
+  }
+
+  .message-area{
+    width:100%;
+  }
+
+  .title{
+    font-size:45px;
+  }
+
+}
+
+@media(max-width:700px){
+
+  .title{
+    font-size:38px;
+  }
+
+  .notif-container{
+    padding:20px;
+  }
+
+}
+
+.tab-actions {
+  display: flex;
+  align-items: center;
+}
+
+.clear-btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.clear-btn:hover {
+  background-color: #c0392b;
+}
+
+.mark-btn {
+  background: transparent;
+  color: #3498db;
+  border: 1px solid #3498db;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
